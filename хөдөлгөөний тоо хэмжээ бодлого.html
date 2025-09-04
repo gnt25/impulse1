@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Хөдөлгөөний тоо хэмжээ - Физикийн бодлогууд</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(90deg, #2c3e50, #4ca1af);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .description {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: #f8f8f8;
+        }
+        
+        .form-section {
+            padding: 20px;
+        }
+        
+        .dropdown-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            margin-top: 15px;
+            width: 100%;
+            text-align: left;
+            position: relative;
+            transition: background 0.3s;
+        }
+        
+        .dropdown-btn:hover {
+            background: #2980b9;
+        }
+        
+        .dropdown-btn:after {
+            content: "▼";
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .dropdown-content {
+            display: none;
+            padding: 20px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 0 0 8px 8px;
+            margin-top: 5px;
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        .data-list {
+            background: #e9ecef;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .data-list h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .data-list ul {
+            padding-left: 20px;
+        }
+        
+        .data-list li {
+            margin-bottom: 8px;
+            list-style-type: none;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .data-list li:before {
+            content: "•";
+            color: #3498db;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .formula {
+            background: #d1ecf1;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #17a2b8;
+        }
+        
+        .formula h3 {
+            color: #0c5460;
+            margin-bottom: 10px;
+        }
+        
+        .solution {
+            background: #d4edda;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #28a745;
+        }
+        
+        .solution h3 {
+            color: #155724;
+            margin-bottom: 10px;
+        }
+        
+        .answer {
+            background: #f8d7da;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #dc3545;
+        }
+        
+        .answer h3 {
+            color: #721c24;
+            margin-bottom: 10px;
+        }
+        
+        .answer-content {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #dc3545;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 10px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .dropdown-btn {
+                font-size: 1rem;
+                padding: 12px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Хөдөлгөөний тоо хэмжээ</h1>
+            <p class="description">Физикийн бодлогууд - Бодолт, томьёо, тайлбар</p>
+        </header>
+        
+        <div class="form-section">
+            <!-- 1-р бодлого -->
+            <button class="dropdown-btn" onclick="toggleDropdown(1)">1. 9 кг масстай биеийн хурд 3 м/с байсан бол хөдөлгөөний тоо хэмжээ ямар байх вэ?</button>
+            <div class="dropdown-content" id="dropdown1">
+                <div class="data-list">
+                    <h3>Өгөгдсөн:</h3>
+                    <ul>
+                        <li>Масс m = 9 кг</li>
+                        <li>Хурд v = 3 м/с</li>
+                    </ul>
+                </div>
+                
+                <div class="formula">
+                    <h3>Томьёо:</h3>
+                    <p>Хөдөлгөөний тоо хэмжээ p = m × v</p>
+                </div>
+                
+                <div class="solution">
+                    <h3>Бодолт:</h3>
+                    <p>p = m × v = 9 кг × 3 м/с = 27 кг·м/с</p>
+                </div>
+                
+                <div class="answer">
+                    <h3>Хариулт:</h3>
+                    <div class="answer-content">27 кг·м/с</div>
+                </div>
+            </div>
+            
+            <!-- 2-р бодлого -->
+            <button class="dropdown-btn" onclick="toggleDropdown(2)">2. 0.02 кг масстай сум 600 м/с хурдтайгаар 4 кг буунаас гарч байгаа бол бууны тийрэлтийн хурдыг тооцоол.</button>
+            <div class="dropdown-content" id="dropdown2">
+                <div class="data-list">
+                    <h3>Өгөгдсөн:</h3>
+                    <ul>
+                        <li>Сумны масс m₁ = 0.02 кг</li>
+                        <li>Сумны хурд v₁ = 600 м/с</li>
+                        <li>Бууны масс m₂ = 4 кг</li>
+                        <li>Бууны хурд v₂ = ?</li>
+                    </ul>
+                </div>
+                
+                <div class="formula">
+                    <h3>Томьёо:</h3>
+                    <p>Импульс хадгалагдах хууль: m₁v₁ + m₂v₂ = 0</p>
+                </div>
+                
+                <div class="solution">
+                    <h3>Бодолт:</h3>
+                    <p>m₁v₁ + m₂v₂ = 0</p>
+                    <p>0.02 × 600 + 4 × v₂ = 0</p>
+                    <p>12 + 4v₂ = 0</p>
+                    <p>4v₂ = -12</p>
+                    <p>v₂ = -3 м/с</p>
+                </div>
+                
+                <div class="answer">
+                    <h3>Хариулт:</h3>
+                    <div class="answer-content">-3 м/с</div>
+                </div>
+            </div>
+            
+            <!-- 3-р бодлого -->
+            <button class="dropdown-btn" onclick="toggleDropdown(3)">3. Ямар хурдаар шидэхэд 0.6 кг масстай сагсан бөмбөг 3 кг·м/с хөдөлгөөний тоо хэмжээтэй болох вэ?</button>
+            <div class="dropdown-content" id="dropdown3">
+                <div class="data-list">
+                    <h3>Өгөгдсөн:</h3>
+                    <ul>
+                        <li>Масс m = 0.6 кг</li>
+                        <li>Хөдөлгөөний тоо хэмжээ p = 3 кг·м/с</li>
+                        <li>Хурд v = ?</li>
+                    </ul>
+                </div>
+                
+                <div class="formula">
+                    <h3>Томьёо:</h3>
+                    <p>p = m × v → v = p / m</p>
+                </div>
+                
+                <div class="solution">
+                    <h3>Бодолт:</h3>
+                    <p>v = p / m = 3 кг·м/с / 0.6 кг = 5 м/с</p>
+                </div>
+                
+                <div class="answer">
+                    <h3>Хариулт:</h3>
+                    <div class="answer-content">5 м/с</div>
+                </div>
+            </div>
+            
+            <!-- 4-р бодлого -->
+            <button class="dropdown-btn" onclick="toggleDropdown(4)">4. 0.4 кг масстай бөмбөгийг 12 м/с хурдтай цохисон. Цохилтын үргэлжлэх хугацаа 0.05 секунд байв. Хөлбөмбөгт үйлчлэх дундаж хүчийг ол.</button>
+            <div class="dropdown-content" id="dropdown4">
+                <div class="data-list">
+                    <h3>Өгөгдсөн:</h3>
+                    <ul>
+                        <li>Масс m = 0.4 кг</li>
+                        <li>Хурдны өөрчлөлт Δv = 12 м/с</li>
+                        <li>Цохилтын хугацаа Δt = 0.05 с</li>
+                        <li>Хүч F = ?</li>
+                    </ul>
+                </div>
+                
+                <div class="formula">
+                    <h3>Томьёо:</h3>
+                    <p>Импульс өөрчлөлт Δp = m × Δv</p>
+                    <p>Хүч F = Δp / Δt</p>
+                </div>
+                
+                <div class="solution">
+                    <h3>Бодолт:</h3>
+                    <p>Δp = m × Δv = 0.4 кг × 12 м/с = 4.8 кг·м/с</p>
+                    <p>F = Δp / Δt = 4.8 кг·м/с / 0.05 с = 96 Н</p>
+                </div>
+                
+                <div class="answer">
+                    <h3>Хариулт:</h3>
+                    <div class="answer-content">96 Н</div>
+                </div>
+            </div>
+            
+            <!-- 5-р бодлого -->
+            <button class="dropdown-btn" onclick="toggleDropdown(5)">5. 10 кг масстай бие чөлөөтэйгээр 1.8 м-ийн өндрөөс унах үед биед өгөх хүчний импульс хэдэн Н·с болох вэ? g=10 м/с²</button>
+            <div class="dropdown-content" id="dropdown5">
+                <div class="data-list">
+                    <h3>Өгөгдсөн:</h3>
+                    <ul>
+                        <li>Масс m = 10 кг</li>
+                        <li>Өндөр h = 1.8 м</li>
+                        <li>Таталцлын хурдатгал g = 10 м/с²</li>
+                        <li>Импульс I = ?</li>
+                    </ul>
+                </div>
+                
+                <div class="formula">
+                    <h3>Томьёо:</h3>
+                    <p>Унах хурд v = √(2gh)</p>
+                    <p>Импульс I = m × v</p>
+                </div>
+                
+                <div class="solution">
+                    <h3>Бодолт:</h3>
+                    <p>v = √(2 × 10 × 1.8) = √36 = 6 м/с</p>
+                    <p>I = m × v = 10 × 6 = 60 Н·с</p>
+                </div>
+                
+                <div class="answer">
+                    <h3>Хариулт:</h3>
+                    <div class="answer-content">60 Н·с</div>
+                </div>
+            </div>
+            
+            <!-- 6-р бодлого -->
+            <button class="dropdown-btn" onclick="toggleDropdown(6)">6. Усан дээр тайван байсан завь руу m масстай хүн v хурдтай үсрэв. Завины масс хүний массаас 10 дахин их бол завины авсан импульсийн модулийг олно уу?</button>
+            <div class="dropdown-content" id="dropdown6">
+                <div class="data-list">
+                    <h3>Өгөгдсөн:</h3>
+                    <ul>
+                        <li>Хүний масс = m</li>
+                        <li>Хүний хурд = v</li>
+                        <li>Завины масс = 10m</li>
+                        <li>Завины импульс = ?</li>
+                    </ul>
+                </div>
+                
+                <div class="formula">
+                    <h3>Томьёо:</h3>
+                    <p>Импульс хадгалагдах хууль: m₁v₁ + m₂v₂ = 0</p>
+                </div>
+                
+                <div class="solution">
+                    <h3>Бодолт:</h3>
+                    <p>m×v + 10m×v₂ = 0</p>
+                    <p>10m×v₂ = -m×v</p>
+                    <p>v₂ = -v/10</p>
+                    <p>Завины импульс = 10m × |v₂| = 10m × v/10 = m×v</p>
+                </div>
+                
+                <div class="answer">
+                    <h3>Хариулт:</h3>
+                    <div class="answer-content">mV/10</div>
+                </div>
+            </div>
+            
+            <!-- 7-р бодлого -->
+            <button class="dropdown-btn" onclick="toggleDropdown(7)">7. 1 кг ба 2 кг масстай биеүүд харгалзан 2 м/с ба 5 м/с хурдтай эсрэг чиглэлд хөдөлж байгаа бол системийн нийт импульсийг олно уу?</button>
+            <div class="dropdown-content" id="dropdown7">
+                <div class="data-list">
+                    <h3>Өгөгдсөн:</h3>
+                    <ul>
+                        <li>m₁ = 1 кг, v₁ = 2 м/с</li>
+                        <li>m₂ = 2 кг, v₂ = -5 м/с (эсрэг чиглэл)</li>
+                        <li>Нийт импульс p = ?</li>
+                    </ul>
+                </div>
+                
+                <div class="formula">
+                    <h3>Томьёо:</h3>
+                    <p>Нийт импульс p = m₁v₁ + m₂v₂</p>
+                </div>
+                
+                <div class="solution">
+                    <h3>Бодолт:</h3>
+                    <p>p = (1 × 2) + (2 × (-5)) = 2 - 10 = -8 кг·м/с</p>
+                    <p>Модуль нь |p| = 8 кг·м/с</p>
+                </div>
+                
+                <div class="answer">
+                    <h3>Хариулт:</h3>
+                    <div class="answer-content">8 кг·м/с</div>
+                </div>
+            </div>
+            
+            <!-- 8-р бодлого -->
+            <button class="dropdown-btn" onclick="toggleDropdown(8)">8. Массууд нь 0.2 кг, 0.3 кг болох хоёр бөмбөг эсрэг чиглэлд 5 м/с, 4 м/с хурдтайгаар мөргөлдөв. Мөргөлдөөн бүрэн уян харимхай бол мөргөлдөөний дараах хоёр бөмбөгний хурдыг ол.</button>
+            <div class="dropdown-content" id="dropdown8">
+                <div class="data-list">
+                    <h3>Өгөгдсөн:</h3>
+                    <ul>
+                        <li>m₁ = 0.2 кг, v₁ = 5 м/с</li>
+                        <li>m₂ = 0.3 кг, v₂ = -4 м/с (эсрэг чиглэл)</li>
+                        <li>Мөргөлдөөний дараах хурднууд = ?</li>
+                    </ul>
+                </div>
+                
+                <div class="formula">
+                    <h3>Томьёо:</h3>
+                    <p>Импульс хадгалагдах хууль: m₁v₁ + m₂v₂ = m₁v₁' + m₂v₂'</p>
+                    <p>Кинетик энерги хадгалагдах: ½m₁v₁² + ½m₂v₂² = ½m₁v₁'² + ½m₂v₂'²</p>
+                </div>
+                
+                <div class="solution">
+                    <h3>Бодолт:</h3>
+                    <p>Импульс: 0.2×5 + 0.3×(-4) = 0.2×v₁' + 0.3×v₂'</p>
+                    <p>1 - 1.2 = 0.2v₁' + 0.3v₂' → -0.2 = 0.2v₁' + 0.3v₂'</p>
+                    <p>Бүрэн уян харимхай мөргөлдөөний хувьд:</p>
+                    <p>v₁' = [(m₁-m₂)v₁ + 2m₂v₂] / (m₁+m₂) = [(0.2-0.3)×5 + 2×0.3×(-4)] / (0.2+0.3) = [-0.5 - 2.4] / 0.5 = -5.8 м/с</p>
+                    <p>v₂' = [(m₂-m₁)v₂ + 2m₁v₁] / (m₁+m₂) = [(0.3-0.2)×(-4) + 2×0.2×5] / 0.5 = [-0.4 + 2] / 0.5 = 3.2 м/с</p>
+                </div>
+                
+                <div class="answer">
+                    <h3>Хариулт:</h3>
+                    <div class="answer-content">-5.8 м/с ба 3.2 м/с</div>
+                </div>
+            </div>
+            
+            <!-- 9-р бодлого -->
+            <button class="dropdown-btn" onclick="toggleDropdown(9)">9. 80 кг масстай цанын тамирчин 10 м/с хурдтай гулгаж байгаад өөр нэг 40 кг масстай тамирчинтай мөргөлдөв. Хамтдаа 6 м/с хурдтай хөдөлв. Мөргөлдөхөөс өмнө 40 кг тамирчны хурд хэд байв?</button>
+            <div class="dropdown-content" id="dropdown9">
+                <div class="data-list">
+                    <h3>Өгөгдсөн:</h3>
+                    <ul>
+                        <li>m₁ = 80 кг, v₁ = 10 м/с</li>
+                        <li>m₂ = 40 кг, v₂ = ?</li>
+                        <li>Мөргөлдөөний дараах хурд v' = 6 м/с</li>
+                    </ul>
+                </div>
+                
+                <div class="formula">
+                    <h3>Томьёо:</h3>
+                    <p>Импульс хадгалагдах хууль: m₁v₁ + m₂v₂ = (m₁ + m₂)v'</p>
+                </div>
+                
+                <div class="solution">
+                    <h3>Бодолт:</h3>
+                    <p>80×10 + 40×v₂ = (80+40)×6</p>
+                    <p>800 + 40v₂ = 120×6 = 720</p>
+                    <p>40v₂ = 720 - 800 = -80</p>
+                    <p>v₂ = -80/40 = -2 м/с</p>
+                    <p>Модуль нь 2 м/с (эсрэг чиглэл)</p>
+                </div>
+                
+                <div class="answer">
+                    <h3>Хариулт:</h3>
+                    <div class="answer-content">2 м/с</div>
+                </div>
+            </div>
+            
+            <!-- 10-р бодлого -->
+            <button class="dropdown-btn" onclick="toggleDropdown(10)">10. 0.5 кг масстай бөмбөг 10 м/с хурдтайгаар хана руу шидэгдээд мөргөлдөөний дараа 8 м/с хурдтайгаар буцаж ирсэн. Хананд үйлчлэх импульсыг ол.</button>
+            <div class="dropdown-content" id="dropdown10">
+                <div class="data-list">
+                    <h3>Өгөгдсөн:</h3>
+                    <ul>
+                        <li>Масс m = 0.5 кг</li>
+                        <li>Анхны хурд v = 10 м/с</li>
+                        <li>Эцсийн хурд v' = -8 м/с (буцах)</li>
+                        <li>Импульс өөрчлөлт Δp = ?</li>
+                    </ul>
+                </div>
+                
+                <div class="formula">
+                    <h3>Томьёо:</h3>
+                    <p>Импульс өөрчлөлт Δp = m(v' - v)</p>
+                </div>
+                
+                <div class="solution">
+                    <h3>Бодолт:</h3>
+                    <p>Δp = 0.5 × (-8 - 10) = 0.5 × (-18) = -9 кг·м/с</p>
+                    <p>Хананд үйлчлэх импульс = 9 кг·м/с</p>
+                </div>
+                
+                <div class="answer">
+                    <h3>Хариулт:</h3>
+                    <div class="answer-content">9 кг·м/с</div>
+                </div>
+            </div>
+            
+            <!-- 11-р бодлого -->
+            <button class="dropdown-btn" onclick="toggleDropdown(11)">11. 1000 кг масстай усны тийрэлтэт завь 20 м/с хурдтай явж байна. Завины эсрэг чиглэлд 5 кг масстай ус 100 м/с хурдтай цацагдаж байна. Системийн нийт хөдөлгөөний тоо хэмжээг ол.</button>
+            <div class="dropdown-content" id="dropdown11">
+                <div class="data-list">
+                    <h3>Өгөгдсөн:</h3>
+                    <ul>
+                        <li>Завины масс m₁ = 1000 кг, v₁ = 20 м/с</li>
+                        <li>Усны масс m₂ = 5 кг, v₂ = -100 м/с (эсрэг чиглэл)</li>
+                        <li>Нийт импульс p = ?</li>
+                    </ul>
+                </div>
+                
+                <div class="formula">
+                    <h3>Томьёо:</h3>
+                    <p>Нийт импульс p = m₁v₁ + m₂v₂</p>
+                </div>
+                
+                <div class="solution">
+                    <h3>Бодолт:</h3>
+                    <p>p = 1000×20 + 5×(-100) = 20000 - 500 = 19500 кг·м/с</p>
+                </div>
+                
+                <div class="answer">
+                    <h3>Хариулт:</h3>
+                    <div class="answer-content">19500 кг·м/с</div>
+                </div>
+            </div>
+            
+            <!-- 12-р бодлого -->
+            <button class="dropdown-btn" onclick="toggleDropdown(12)">12. 1 кг масстай бөмбөг 15 м/с хурдтайгаар өндрөөс унахад газар мөргөлдөөд 10 м/с хурдтайгаар буцаж ойсон. Газар болон бөмбөгний хоорондох импульсыг ол.</button>
+            <div class="dropdown-content" id="dropdown12">
+                <div class="data-list">
+                    <h3>Өгөгдсөн:</h3>
+                    <ul>
+                        <li>Масс m = 1 кг</li>
+                        <li>Анхны хурд v = 15 м/с</li>
+                        <li>Эцсийн хурд v' = -10 м/с (буцах)</li>
+                        <li>Импульс өөрчлөлт Δp = ?</li>
+                    </ul>
+                </div>
+                
+                <div class="formula">
+                    <h3>Томьёо:</h3>
+                    <p>Импульс өөрчлөлт Δp = m(v' - v)</p>
+                </div>
+                
+                <div class="solution">
+                    <h3>Бодолт:</h3>
+                    <p>Δp = 1 × (-10 - 15) = 1 × (-25) = -25 кг·м/с</p>
+                    <p>Газарт өгсөн импульс = 25 кг·м/с</p>
+                </div>
+                
+                <div class="answer">
+                    <h3>Хариулт:</h3>
+                    <div class="answer-content">25 кг·м/с</div>
+                </div>
+            </div>
+            
+            <!-- 13-р бодлого -->
+            <button class="dropdown-btn" onclick="toggleDropdown(13)">13. Биеийн координат цаг хугацааны хамаарал x(t)=3t+6t² өгөгдөв. Биеийн массыг m=2 кг гэж тооцоод, хөдөлгөөн эхэлснээс хойш t=3 с агшин дахь биеийн хөдөлгөөний тоо хэмжээг олно уу?</button>
+            <div class="dropdown-content" id="dropdown13">
+                <div class="data-list">
+                    <h3>Өгөгдсөн:</h3>
+                    <ul>
+                        <li>Координат x(t)=3t+6t²</li>
+                        <li>Масс m = 2 кг</li>
+                        <li>Цаг t = 3 с</li>
+                        <li>Импульс p = ?</li>
+                    </ul>
+                </div>
+                
+                <div class="formula">
+                    <h3>Томьёо:</h3>
+                    <p>Хурд v = dx/dt</p>
+                    <p>Импульс p = m × v</p>
+                </div>
+                
+                <div class="solution">
+                    <h3>Бодолт:</h3>
+                    <p>v = d(3t+6t²)/dt = 3 + 12t</p>
+                    <p>t=3 үед: v = 3 + 12×3 = 3 + 36 = 39 м/с</p>
+                    <p>p = m × v = 2 × 39 = 78 кг·м/с</p>
+                </div>
+                
+                <div class="answer">
+                    <h3>Хариулт:</h3>
+                    <div class="answer-content">78 кг·м/с</div>
+                </div>
+            </div>
+            
+        </div>
+        
+        <footer>
+            <p>© 2023 Физикийн бодлогууд. Бүх эрх хуулиар хамгаалагдсан.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Dropdown-ыг нээх/хаах
+        function toggleDropdown(num) {
+            const content = document.getElementById(`dropdown${num}`);
+            content.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
